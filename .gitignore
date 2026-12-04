@@ -1,63 +1,52 @@
-# Python
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-
-# Virtual environments
+# Python virtual environments
 .venv/
 venv/
 env/
-ENV/
 
-# Packaging and build artifacts
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-*.egg-info/
-.eggs/
-pip-wheel-metadata/
-share/python-wheels/
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
 
-# Test and tool caches
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Testing and analysis caches
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
 .coverage
-.coverage.*
-coverage.xml
 htmlcov/
 
-# Jupyter
-.ipynb_checkpoints/
-*.ipynb_checkpoints
+# Python packaging
+build/
+dist/
+*.egg-info/
 
-# Local environment and secrets
+# IDE configuration
+.idea/
+.vscode/
+
+# Environment variables and credentials
 .env
 .env.*
 !.env.example
 
-# Editors and operating systems
-.vscode/
-.idea/
+# Operating system files
 .DS_Store
 Thumbs.db
 
 # Logs and temporary files
 *.log
 *.tmp
-*.temp
+*.swp
+*.bak
 
-# Generated model artifacts
-models/*
-!models/.gitkeep
+# Temporary notebooks
+Untitled*.ipynb
 
-# Derived data (regenerable); keep the config
-data/processed/*
-!data/processed/preprocessing_config.json
-# Derived data (regenerable); keep the config
-data/processed/*
-!data/processed/preprocessing_config.json
+# Large reproducible datasets
+data/raw/*.txt
+data/processed/*.csv
+
+.venv-repro/

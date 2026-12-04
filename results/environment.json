@@ -1,0 +1,22 @@
+{
+  "python_version": "3.14.7",
+  "python_implementation": "CPython",
+  "operating_system": "Linux",
+  "os_release": "7.3.6-300.fc45.x86_64",
+  "architecture": "x86_64",
+  "platform": "Linux-7.3.6-300.fc45.x86_64-x86_64-with-glibc2.44",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "shap": "0.54.1",
+    "jupyterlab": "4.6.6",
+    "ipykernel": "7.4.0"
+  },
+  "model_training_device": "cuda",
+  "inference_device": "cpu"
+}

@@ -1,0 +1,16 @@
+test,status,message
+Missing sensor column,PASS,Missing required columns: ['sensor_2']
+Missing numerical value,PASS,Input contains missing values.
+Infinite sensor value,PASS,Input contains non-finite values.
+Non-numeric sensor value,PASS,Column 'sensor_2' contains non-numeric values.
+Duplicate engine-cycle observation,PASS,Duplicate engine-cycle observations detected.
+Non-positive operating cycle,PASS,Column 'cycle' must contain positive values.
+Discontinuous engine history,PASS,Engine 1 has an incomplete or non-continuous cycle history.
+Incomplete initial history,PASS,Engine 1 has an incomplete or non-continuous cycle history.
+Empty dataset,PASS,Input dataset is empty.
+Invalid input type,PASS,Input must be a pandas DataFrame.
+Multiple engines in single-engine mode,PASS,Single-engine prediction requires exactly one engine.
+Missing CSV file,PASS,Input file not found: /home/dark/Projects/turbofan-predictive-maintenance/results/inference/samples/nonexistent_input.csv
+Invalid inference mode,PASS,"Invalid prediction mode: invalid. Supported modes: ['batch', 'single', 'trajectory']"
+Duplicate column names,PASS,Duplicate column names detected.
+Fractional operating cycle,PASS,Column 'cycle' must contain integers.

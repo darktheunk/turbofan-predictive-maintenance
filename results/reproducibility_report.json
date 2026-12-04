@@ -1,0 +1,31 @@
+{
+  "environment": ".venv-repro",
+  "prediction_consistency": [
+    {
+      "file": "single_engine_predictions.csv",
+      "rows": 1,
+      "maximum_absolute_difference": 0.0,
+      "status": "PASS"
+    },
+    {
+      "file": "batch_engine_predictions.csv",
+      "rows": 5,
+      "maximum_absolute_difference": 0.0,
+      "status": "PASS"
+    },
+    {
+      "file": "engine_trajectory_predictions.csv",
+      "rows": 100,
+      "maximum_absolute_difference": 0.0,
+      "status": "PASS"
+    },
+    {
+      "file": "engine_1_trajectory_comparison.csv",
+      "rows": 192,
+      "maximum_absolute_difference": 0.0,
+      "status": "PASS"
+    }
+  ],
+  "invalid_input_tests_passed": 15,
+  "status": "PASS"
+}

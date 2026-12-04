@@ -1,9 +1,9 @@
 {
   "n_engines": 100,
-  "MAE": 9.12,
-  "RMSE": 11.94,
-  "NASA_score": 220.4,
-  "mean_signed_error": -0.1,
+  "MAE": 9.120501933,
+  "RMSE": 11.944337029849757,
+  "NASA_score": 220.35316044168607,
+  "mean_signed_error": -0.09635505300000055,
   "config": "14 raw sensors + slope80 + cycle, RUL cap 130, XGBoost, trained on all 100 training engines",
-  "note": "single evaluation of the frozen configuration; test set not used for any modelling decision"
+  "note": "Metrics calculated from previously saved official test predictions. No new inference. The test-label range informed validation protocol design."
 }

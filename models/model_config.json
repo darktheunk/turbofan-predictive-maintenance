@@ -1,0 +1,90 @@
+{
+  "dataset": "NASA C-MAPSS FD001",
+  "task": "RUL regression",
+  "selected_model": "XGBRegressor",
+  "feature_count": 29,
+  "feature_columns": [
+    "sensor_2",
+    "sensor_3",
+    "sensor_4",
+    "sensor_7",
+    "sensor_8",
+    "sensor_9",
+    "sensor_11",
+    "sensor_12",
+    "sensor_13",
+    "sensor_14",
+    "sensor_15",
+    "sensor_17",
+    "sensor_20",
+    "sensor_21",
+    "sensor_2_slope80",
+    "sensor_3_slope80",
+    "sensor_4_slope80",
+    "sensor_7_slope80",
+    "sensor_8_slope80",
+    "sensor_9_slope80",
+    "sensor_11_slope80",
+    "sensor_12_slope80",
+    "sensor_13_slope80",
+    "sensor_14_slope80",
+    "sensor_15_slope80",
+    "sensor_17_slope80",
+    "sensor_20_slope80",
+    "sensor_21_slope80",
+    "cycle"
+  ],
+  "raw_sensors": [
+    "sensor_2",
+    "sensor_3",
+    "sensor_4",
+    "sensor_7",
+    "sensor_8",
+    "sensor_9",
+    "sensor_11",
+    "sensor_12",
+    "sensor_13",
+    "sensor_14",
+    "sensor_15",
+    "sensor_17",
+    "sensor_20",
+    "sensor_21"
+  ],
+  "slope_window": 80,
+  "initial_slope_fill": 0.0,
+  "training_target": {
+    "rul_cap": 130
+  },
+  "validation": {
+    "method": "GroupKFold",
+    "n_splits": 5,
+    "group_column": "unit",
+    "eval_rul_max": 145,
+    "target_clipped": false
+  },
+  "hyperparameters": {
+    "n_estimators": 400,
+    "learning_rate": 0.05,
+    "max_depth": 5,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "objective": "reg:squarederror",
+    "tree_method": "hist",
+    "device": "cuda",
+    "random_state": 42
+  },
+  "library_versions": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scikit_learn": "1.9.1",
+    "xgboost": "3.4.1"
+  },
+  "cv_results": {
+    "Mean_MAE": 7.843410968780518,
+    "Std_MAE": 0.5980389205206401,
+    "Mean_RMSE": 11.074675756220792,
+    "Std_RMSE": 0.9155535948621587,
+    "Total_NASA_Score": 30270.14942878719,
+    "NASA_Score_Per_Row": 2.0799937764575818
+  }
+}
