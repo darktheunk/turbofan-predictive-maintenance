@@ -388,11 +388,10 @@ This trajectory is an in-sample functionality demonstration, not independent tes
 
 | Member | Role | Responsibility |
 |---|---|---|
-| _Name 1_ | Data Science | Dataset analysis, preprocessing, feature engineering, model development |
-| _Name 2_ | Backend | Model integration, inference pipeline, API if required |
-| _Name 3_ | Visualization | Results visualization, dashboard or interface, documentation and presentation |
+| Raman | Team Lead & ML Engineer | Project architecture, feature engineering, model development, cross-validation and technical leadership |
+| Jasleen | Software & ML Engineer | Model integration, inference pipeline, robustness testing and reproducibility |
+| Lipisha | Data Analyst & Research Associate | Data preprocessing, EDA, visualization, explainability and research documentation |
 
-All members should understand the problem, the dataset, RUL prediction and the final model.
 
 ## 11. Reproducibility
 
