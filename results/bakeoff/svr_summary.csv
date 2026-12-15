@@ -1,0 +1,4 @@
+Model,Trial,Parameters,Mean_MAE,Std_MAE,Mean_RMSE,Std_RMSE,Total_NASA_Score,Evaluated_Rows,NASA_Score_Per_Row
+SVR,3,"{""kernel"": ""rbf"", ""C"": 100, ""epsilon"": 1.0, ""gamma"": ""scale"", ""scaling"": ""StandardScaler""}",9.750635323048149,0.5197581623556211,13.250824056150373,0.629309825758347,45191.38120994785,14553,3.1052965855801453
+SVR,2,"{""kernel"": ""rbf"", ""C"": 50, ""epsilon"": 0.5, ""gamma"": ""scale"", ""scaling"": ""StandardScaler""}",10.066542621222624,0.47460178892550087,13.685804820893647,0.6411026343653378,49888.81941411573,14553,3.4280780192479714
+SVR,1,"{""kernel"": ""rbf"", ""C"": 10, ""epsilon"": 0.1, ""gamma"": ""scale"", ""scaling"": ""StandardScaler""}",11.18864081046548,0.5914678503360784,15.12532980644223,0.9080188729049701,78982.23644429975,14553,5.427213388600271

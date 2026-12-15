@@ -1,0 +1,4 @@
+Model,Trial,Parameters,Mean_MAE,Std_MAE,Mean_RMSE,Std_RMSE,Total_NASA_Score,Evaluated_Rows,NASA_Score_Per_Row
+Decision Tree,3,"{""max_depth"": 20, ""min_samples_split"": 10, ""min_samples_leaf"": 4, ""criterion"": ""squared_error"", ""random_state"": 42}",11.974270665312641,0.5645322617939621,16.647086845204292,1.0122215170173796,99273.99038761685,14553,6.821548161040119
+Decision Tree,2,"{""max_depth"": 10, ""min_samples_split"": 5, ""min_samples_leaf"": 2, ""criterion"": ""squared_error"", ""random_state"": 42}",12.001239000427685,0.5184718934537222,16.64721153170361,0.7818900558258293,106621.64685247114,14553,7.326437631586005
+Decision Tree,1,"{""max_depth"": null, ""min_samples_split"": 2, ""min_samples_leaf"": 1, ""criterion"": ""squared_error"", ""random_state"": 42}",12.354454943149301,0.5809811014944298,17.314699698773993,0.9200559550600017,130134.3498927241,14553,8.942097841869312

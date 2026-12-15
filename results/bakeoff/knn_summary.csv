@@ -1,0 +1,4 @@
+Model,Trial,Parameters,Mean_MAE,Std_MAE,Mean_RMSE,Std_RMSE,Total_NASA_Score,Evaluated_Rows,NASA_Score_Per_Row
+KNN,3,"{""n_neighbors"": 15, ""weights"": ""distance"", ""metric"": ""manhattan"", ""scaling"": ""StandardScaler""}",11.086094101918338,0.421469039455249,14.86940828631351,0.6570812356921069,60425.15569982957,14553,4.152075565163854
+KNN,2,"{""n_neighbors"": 10, ""weights"": ""distance"", ""metric"": ""euclidean"", ""scaling"": ""StandardScaler""}",13.753036918696498,0.6624577914706212,18.350212907390272,0.8712235563030466,126124.25832101496,14553,8.666546988319588
+KNN,1,"{""n_neighbors"": 5, ""weights"": ""uniform"", ""metric"": ""minkowski"", ""p"": 2, ""scaling"": ""StandardScaler""}",14.104691490094291,0.6204231450918598,18.99755819747113,0.8084932586825974,159667.22526102082,14553,10.97143030722331
