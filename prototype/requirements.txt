@@ -1,0 +1,9 @@
+# Install into the existing project virtual environment.
+# Preserve the versions of ML packages already used by the notebooks.
+streamlit>=1.40,<2
+plotly>=6,<7
+numpy
+pandas
+scipy
+scikit-learn
+xgboost>=2
