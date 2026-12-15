@@ -1,0 +1,19 @@
+model,trial,mae,sd,rmse,rmseSd,nasa,perRow,parameters
+XGBoost,1,7.843,0.598,11.075,0.916,30270.149,2.08,400 trees; depth=5; rate=0.05
+XGBoost,3,7.906,0.663,11.185,1.026,31537.405,2.167,600 trees; depth=7; rate=0.03
+XGBoost,2,8.183,0.74,11.272,1.01,31046.875,2.133,300 trees; depth=3; rate=0.10
+Random Forest,1,8.709,0.644,12.006,1.09,37928.625,2.606,300 trees; depth=None; leaf=1
+Random Forest,3,8.721,0.649,12.024,1.099,38301.078,2.632,500 trees; depth=25; leaf=3
+Random Forest,2,8.722,0.648,12.038,1.103,38486.435,2.645,200 trees; depth=15; leaf=2
+SVR,3,9.751,0.52,13.251,0.629,45191.381,3.105,C=100; epsilon=1.0
+SVR,2,10.067,0.475,13.686,0.641,49888.819,3.428,C=50; epsilon=0.5
+KNN,3,11.086,0.421,14.869,0.657,60425.156,4.152,k=15; distance; Manhattan
+SVR,1,11.189,0.591,15.125,0.908,78982.236,5.427,C=10; epsilon=0.1
+Decision Tree,3,11.974,0.565,16.647,1.012,99273.99,6.822,Depth=20; split=10; leaf=4
+Decision Tree,2,12.001,0.518,16.647,0.782,106621.647,7.326,Depth=10; split=5; leaf=2
+Decision Tree,1,12.354,0.581,17.315,0.92,130134.35,8.942,Depth=None; split=2; leaf=1
+KNN,2,13.753,0.662,18.35,0.871,126124.258,8.667,k=10; distance; Euclidean
+KNN,1,14.105,0.62,18.998,0.808,159667.225,10.971,k=5; uniform; Euclidean
+Linear Regression,1,18.288,1.018,22.347,1.304,160026.525,10.996,Intercept=True; positive=False
+Linear Regression,2,18.443,1.04,22.568,1.327,167519.705,11.511,Intercept=False; positive=False
+Linear Regression,3,21.529,0.924,26.402,1.161,362202.568,24.889,Intercept=True; positive=True
