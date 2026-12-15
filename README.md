@@ -2,7 +2,7 @@
 
 Predicting the **Remaining Useful Life (RUL)** of turbofan engines from multivariate sensor time series, using the NASA C-MAPSS **FD001** subset.
 
-**Status:** Model development, the 18-configuration hyperparameter bake-off, official test evaluation, SHAP explainability, reusable inference and independent-environment inference verification are complete (as reported in the project workflow). The academic report and model performance spreadsheet have been updated; presentation preparation is a separate deliverable.
+**Status:** Model development, the 18-configuration hyperparameter bake-off, official test evaluation, SHAP explainability, reusable CPU inference and the five-page **Turbofan Health Monitor** Streamlit prototype are implemented. Backend integration checks passed locally, as reported in the project workflow. The academic report, bake-off spreadsheet and project poster are separate submission deliverables.
 
 **Experimental coverage:** 6 regression algorithms × 3 configurations × 5 engine-grouped folds = 90 fold-level evaluations (30 original + 60 additional fits). XGBoost Trial 1 remains the best tested configuration, and the original frozen model is retained.
 
@@ -14,6 +14,34 @@ MAE and RMSE are measured in operating cycles. The official test predictions wer
 
 **Scope:** Traditional supervised machine learning regression; academic demonstration, not a certified aircraft maintenance system.
 
+## Quick start — Turbofan Health Monitor
+
+Run the interactive prototype with the saved model; no GPU or model retraining is required. Clone the repository if you do not already have a local copy:
+
+```bash
+git clone https://github.com/darktheunk/turbofan-predictive-maintenance.git
+cd turbofan-predictive-maintenance
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pip install -r prototype/requirements.txt
+python -m pip check
+```
+
+If you already have the project's working environment, activate it instead of creating another one. Preserve the notebook ML package versions where possible.
+
+From the repository root:
+
+```bash
+python prototype/verify_backend.py
+cd prototype
+python -m streamlit run app.py --server.address 127.0.0.1
+```
+
+Open **http://localhost:8501**. Launching from `prototype/` ensures Streamlit picks up the local light theme (`.streamlit/config.toml`). The app uses an ivory, beige, white and crimson palette. Stop it with Ctrl+C.
+
+The quick start assumes the saved model, frozen configurations, sample CSVs and evaluation exports are available. See [prototype artifacts and troubleshooting](#73-prototype-artifacts-and-troubleshooting) if any are missing. The original NASA raw dataset is not required for inference using already-exported demo inputs.
+
 ## Contents
 
 - [Problem](#1-problem)
@@ -24,6 +52,9 @@ MAE and RMSE are measured in operating cycles. The official test predictions wer
 - [Experimental results](#6-experimental-results)
   - [18-configuration hyperparameter bake-off](#supplementary-hyperparameter-bake-off-18-configurations)
 - [Inference pipeline](#7-inference-pipeline)
+  - [Interactive prototype](#71-interactive-streamlit-prototype)
+  - [Demonstration](#72-demonstration-workflow)
+  - [Prototype artifacts and troubleshooting](#73-prototype-artifacts-and-troubleshooting)
 - [Limitations](#8-limitations-and-caveats)
 - [Future work](#9-future-work)
 - [Team](#10-team)
@@ -51,6 +82,10 @@ flowchart TD
     E --> F[Official test evaluation]
     E --> G[SHAP and diagnostic analysis]
     E --> H[CPU inference from CSV or DataFrame]
+    H --> K[Streamlit prototype]
+    I --> K
+    F --> K
+    G --> K
 ```
 
 ## 2. Dataset
@@ -96,6 +131,13 @@ turbofan-predictive-maintenance/
 │   ├── xgb_final.json
 │   ├── model_config.json
 │   └── SHA256SUMS
+├── prototype/
+│   ├── app.py                         # Five pages, charts and historical replay
+│   ├── inference.py                   # Notebook 07 backend; CPU inference
+│   ├── verify_backend.py              # Prediction parity checks
+│   ├── requirements.txt              # Prototype dependencies
+│   └── .streamlit/
+│       └── config.toml                # Light crimson / beige theme
 ├── results/
 │   ├── figures/
 │   │   └── bakeoff/                  # Supplementary comparison plots
@@ -107,6 +149,14 @@ turbofan-predictive-maintenance/
 │   │   ├── best_model_leaderboard.csv
 │   │   └── hyperparameter_improvement.csv
 │   ├── inference/
+│   │   ├── samples/
+│   │   │   ├── single_engine_input.csv
+│   │   │   ├── batch_engine_input.csv
+│   │   │   └── input_template.csv
+│   │   ├── single_engine_predictions.csv
+│   │   ├── batch_engine_predictions.csv
+│   │   ├── engine_trajectory_predictions.csv
+│   │   └── validation_test_report.csv
 │   ├── model_comparison.csv
 │   ├── model_comparison_folds.csv
 │   ├── test_predictions_final.csv
@@ -120,7 +170,7 @@ turbofan-predictive-maintenance/
 └── README.md
 ```
 
-Historical experiment tables are also retained in `results/`. The consolidated bake-off CSVs and comparison plots shown above are generated by the final supplementary cells in notebook 05; run those cells if the outputs are not yet present locally. Bulk raw and generated CSV datasets are excluded from new Git tracking under the project's intended tracking policy.
+Historical experiment tables are also retained in `results/`. The consolidated bake-off CSVs and comparison plots shown above are generated by the final supplementary cells in notebook 05; run those cells if the outputs are not yet present locally. Bulk raw and generated training datasets are excluded from new Git tracking under the project's intended tracking policy. The small demo and result CSVs needed by the prototype are exceptions to check explicitly before publishing (subject to dataset distribution terms). The tree describes intended project paths, not a verified inventory of the remote repository.
 
 ## 4. Setup (Fedora Linux)
 
@@ -155,7 +205,7 @@ Select the **Python (turbofan)** kernel. Notebooks locate the project root by se
 | 04 | Historical and final temporal feature exports |
 | 05 | Historical experiments, original six-model grouped CV and supplementary 18-configuration bake-off |
 | 06 | Frozen-model evaluation and explainability |
-| 07 | Saved-model inference and functional tests |
+| 07 | Saved-model inference, functional tests and prototype integration checks |
 
 For the inference demonstration, regenerate the processed data using notebooks 03 and 04 if the generated CSVs are absent. The saved model and configuration files must be present. Then run notebook 07. There is no need to rerun notebooks 05 or 06 merely to use the model. Check the model checksums before regenerating configurations; if a regenerated configuration has a different checksum, inspect its contents rather than silently replacing the reference checksum.
 
@@ -429,7 +479,7 @@ A CSV or DataFrame requires these 16 columns:
 unit,cycle,sensor_2,sensor_3,sensor_4,sensor_7,sensor_8,sensor_9,sensor_11,sensor_12,sensor_13,sensor_14,sensor_15,sensor_17,sensor_20,sensor_21
 ```
 
-Engine IDs and operating cycles must be positive integers; each engine history must start at cycle 1 and have no gaps or duplicate engine-cycle pairs. Sensor readings must be finite and numerical. Extra columns are ignored; true RUL is not needed. Histories are sorted before feature construction.
+Engine IDs and operating cycles must be positive integers; each engine history must start at cycle 1 and have no gaps or duplicate engine-cycle pairs. Sensor readings must be finite and numerical. Duplicate CSV headers (including extra columns) are rejected before Pandas can rename them. Extra columns are ignored; true RUL is not needed. Histories are sorted before feature construction.
 
 ### Usage
 
@@ -456,6 +506,81 @@ The functions `predict_single_engine`, `predict_batch` and `predict_trajectory` 
 
 This trajectory is an in-sample functionality demonstration, not independent test performance. Predictions are not artificially smoothed or clipped. They may fluctuate or fall outside physically meaningful bounds.
 
+### 7.1 Interactive Streamlit prototype
+
+**Turbofan Health Monitor** is a local web application built with Streamlit and Plotly. It reuses the frozen XGBoost model and Notebook 07 inference functions. The final interface uses a light editorial theme with crimson accents, warm beige surfaces and white plotting areas.
+
+| Page | Function |
+|---|---|
+| Overview | Official test metrics, validation MAE, experimental coverage and system architecture |
+| RUL Prediction | Built-in or uploaded CSV, single/batch predictions, per-engine RUL trajectory and downloadable predictions |
+| Sensor Analysis | Select engines and retained sensors; visualize raw histories, trailing slope features and standardized trends |
+| Model Performance | Inspect all 18 trial configurations, MAE/RMSE/NASA comparisons, official test predictions and global SHAP importance |
+| Live Monitoring | Simulated historical replay with engine/sensor selection, play/pause/reset, previous/next cycle, playback speed and revealed prediction export |
+
+```mermaid
+flowchart LR
+    A[CSV or built-in sample] --> B[Validate history]
+    B --> C[29 causal features]
+    C --> D[Saved XGBoost on CPU]
+    D --> E[RUL predictions]
+    E --> F[Streamlit and Plotly]
+    G[Notebook 05 bake-off CSVs] --> F
+    H[Notebook 06 test and SHAP exports] --> F
+```
+
+`prototype/app.py` contains navigation, chart rendering and replay controls. `prototype/inference.py` is the reusable backend, synchronized with Notebook 07's prediction methodology, including duplicate-header rejection. `prototype/verify_backend.py` compares inference with saved demonstration predictions. There is no separate `visualization.py` module: charts are implemented in `app.py`.
+
+Historical replay precomputes the causal prediction trajectory and progressively reveals observations. Predictions at any displayed cycle use only the history up to that cycle. Playback speed (1, 2, 5, 10 or 20 cycles per second) is illustrative; this is not live aircraft telemetry. Neither the UI nor the backend retrains the model.
+
+### 7.2 Demonstration workflow
+
+The built-in samples are exported by Notebook 07 under `results/inference/samples/`.
+
+| File | Purpose |
+|---|---|
+| `single_engine_input.csv` | Engine 1 through cycle 100; upload and basic prediction demo |
+| `batch_engine_input.csv` | Five engine histories (510 observations); batch, sensor analysis and replay demo |
+| `input_template.csv` | Header-only input schema; fill with valid histories before predicting |
+
+Expected batch output from the saved Notebook 07 demonstrations (rounded):
+
+| Engine | Observed cycles | Predicted RUL (cycles) |
+|---:|---:|---:|
+| 1 | 100 | 89.270 |
+| 2 | 80 | 127.716 |
+| 3 | 120 | 63.691 |
+| 4 | 60 | 128.770 |
+| 5 | 150 | 125.838 |
+
+For a presentation, open Overview, upload the single-engine CSV in RUL Prediction, switch to the built-in batch sample, inspect sensor 11 and its trailing slope, show the 18-trial Model Performance page, then replay Engine 5 in Live Monitoring. Download the latest predictions or complete trajectories if needed. These are training-engine functionality demonstrations, not official test results.
+
+### 7.3 Prototype artifacts and troubleshooting
+
+The app reads existing artifacts rather than training models or embedding fabricated charts. Confirm these files are present before sharing the repository:
+
+| Required path (relative to root) | Used by |
+|---|---|
+| `models/xgb_final.json` | Frozen CPU inference |
+| `models/model_config.json` | Model feature order and configuration |
+| `data/processed/final_feature_config.json` | Sensor selection and slope definition |
+| `results/inference/samples/single_engine_input.csv` | Single demo |
+| `results/inference/samples/batch_engine_input.csv` | Batch demo and replay |
+| `results/inference/single_engine_predictions.csv` | Backend parity check |
+| `results/inference/batch_engine_predictions.csv` | Backend parity check |
+| `results/inference/engine_trajectory_predictions.csv` | Backend parity check |
+| `results/bakeoff/all_configurations_summary.csv` | 18-trial performance |
+| `results/bakeoff/best_model_leaderboard.csv` | Overview validation benchmark |
+| `results/test_metrics_final.json` | Official test metrics |
+| `results/test_predictions_final.csv` | Official test graphs |
+| `results/shap_feature_importance.csv` | Global SHAP visualization |
+
+- Missing dependencies: activate the intended environment, install `prototype/requirements.txt`, and run `python -m pip check`. The prototype dependencies include Streamlit, Plotly, NumPy, Pandas, SciPy, scikit-learn and XGBoost. No Graphviz installation is needed.
+- Missing artifacts: inspect the app's sidebar **System diagnostics** and restore the existing frozen files. Notebook 05's final consolidation cells can regenerate bake-off summaries from saved fold results. Notebook 07 can regenerate demonstration exports if its inputs are available. Do not rerun Notebook 06 merely to launch the app; it contains model training and official test export cells.
+- Invalid uploads: use the 16-column schema above and contiguous histories from cycle 1. Check duplicate headers, missing sensor columns, gaps and non-finite values.
+- Incorrect theme: launch from `prototype/` and restart Streamlit after changes to `.streamlit/config.toml`.
+- If port 8501 is occupied, add `--server.port 8502` to the launch command.
+
 ## 8. Limitations and caveats
 
 - Many variants were compared on the same 100 engines, so CV performance may be optimistic. The official test predictions were generated for the frozen configuration; the test-label range was known during experimental design. Its result is a single run on 100 engines and is therefore noisy.
@@ -473,10 +598,9 @@ This trajectory is an in-sample functionality demonstration, not independent tes
 - Investigate short-history prediction and lifetime bias using training-only validation and new independent evaluation data.
 - Study uncertainty estimation and conservative maintenance decision support.
 - Evaluate generalization across FD002–FD004 with appropriate operating-condition handling.
-- Extract the inference functions into a reusable module or develop an optional dashboard/API.
+- Extend the existing Streamlit prototype with an optional hosted deployment or API, subject to appropriate validation. Explore actual streaming integration only when compatible data and safety requirements are available.
 
 ## 10. Team
-
 
 | Member | Role | Responsibility |
 |---|---|---|
@@ -506,7 +630,15 @@ The checksum manifest establishes an integrity baseline for the saved model and 
 
 The project workflow reported successful execution of notebook 07 in a separate virtual environment on the same development machine, with prediction consistency checked against baseline exports. See `results/reproducibility_report.json` for measured numerical differences and test results.
 
-The inference notebook includes 25 feature consistency checks, multi-engine isolation checks, single/batch and trajectory consistency checks, CSV round-trip checks, 15 invalid-input tests and three valid edge-case tests. The invalid-input test report is saved in `results/inference/validation_test_report.csv`.
+Notebook 06 includes an additional supplementary bake-off artifact verification section. The inference notebook includes 25 feature consistency checks, multi-engine isolation checks, single/batch and trajectory consistency checks, CSV round-trip checks, 15 invalid-input tests and three valid edge-case tests. The invalid-input test report is saved in `results/inference/validation_test_report.csv`.
+
+Notebook 07 Section 14 adds prototype integration regression checks (single/batch/trajectory parity, historical replay causality, and rejection of duplicate sensor and extra-column CSV headers). Local execution reported `Prototype backend integration checks: PASSED` without model training, official test re-evaluation or persistent file writes. To rerun the prototype-specific parity test from the project root:
+
+```bash
+python prototype/verify_backend.py
+```
+
+The app and the updated backend are separate from the research notebooks. Browser smoke tests should cover each of the five pages, sample and uploaded CSVs, invalid input rejection, replay controls and downloads. The redesigned theme does not change the model. No new independent official test results are implied by prototype checks.
 
 To reproduce the inference execution in a fresh environment after preparing the data and model artifacts, register the environment's kernel and execute notebook 07:
 
@@ -519,6 +651,10 @@ jupyter nbconvert --to notebook --execute notebooks/07_inference_pipeline.ipynb 
 ```
 
 This writes a separate executed notebook, but the notebook also regenerates inference CSVs and figures inside the repository. Back up those outputs before running if you intend to compare them against a baseline. Independent inference execution does not establish full training reproducibility or compatibility across operating systems.
+
+### Publishing checklist
+
+Before pushing to GitHub, inspect `git status` and `git diff --cached --stat`. Confirm the app, backend, verification script, requirements, theme, model/configuration files, small demonstration CSVs and performance exports are tracked. Use `git check-ignore -v <path>` to diagnose excluded artifacts; only force-add specific files that are intentionally publishable. Do not commit virtual environments, caches, backup source files, credentials or bulk raw datasets. If adding real prototype screenshots, save them under `results/figures/prototype/` and link only files that exist. A generated poster or mockup is not a screenshot of the running app.
 
 ## 12. Reference
 
